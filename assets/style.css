@@ -405,3 +405,22 @@ a.chip:hover { background: var(--lime); }
 }
 .fig, .card, .grid-2 > * { min-width: 0; }
 .scrollx { max-width: calc(100% + 28px); }
+
+/* Selettore della lingua */
+.lang { display: flex; flex: none; border: 2px solid #3A4D66; border-radius: 999px; overflow: hidden; }
+.lang button {
+  font: 600 13px 'Rubik', Arial, sans-serif; letter-spacing: .04em; background: transparent; color: #D6E0EA;
+  border: 0; padding: 6px 10px; cursor: pointer; min-width: 38px; min-height: 32px;
+}
+.lang button[aria-pressed="true"] { background: var(--lime); color: var(--navy); }
+.lang button:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+@media (max-width: 420px) {
+  .lang button { padding: 6px 7px; min-width: 32px; font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .lang button[aria-pressed="true"] { display: none; }
+  .lang button { min-width: 36px; }
+  .nav a { padding: 8px 6px; font-size: 13.5px; }
+  .top .wrap { gap: 6px; }
+}
+@media (max-width: 380px) { .brand { display: none; } .nav { margin-left: 0; } }
