@@ -42,7 +42,7 @@
         { min: 3, t: 'Lato destro, con bersaglio', d: 'Mirate al bersaglio vicino al vetro dell’amico. Un punto per ogni palla che rimbalza a meno di un metro dal bersaglio.' },
         { min: 4, t: 'Lato sinistro, palleggio', d: 'Spostatevi entrambi sul lato sinistro e ripetete il palleggio in diagonale.' },
         { min: 3, t: 'Lato sinistro, con bersaglio', d: 'Stesso gioco del bersaglio sul lato sinistro.' },
-        { min: 1, t: 'Pausa', d: 'Acqua e due respiri. Dite ad alta voce il record di scambi.' }
+        { min: 1, t: 'Pausa acqua', d: 'Acqua e due respiri. Dite ad alta voce il record di scambi.' }
       ],
       cues: ['Spalle girate appena capisci il lato', 'Apertura corta, impatto davanti', 'Piccoli passi per sistemarti prima del colpo', 'Dopo il colpo torna al centro della tua metà'],
       errors: ['Aprire lungo come nel tennis', 'Colpire con i piedi fermi', 'Mandare la palla sul vetro dell’amico dopo il rimbalzo con troppa forza'],
