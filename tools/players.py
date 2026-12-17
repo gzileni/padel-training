@@ -3,8 +3,8 @@ import math
 import re
 import sys
 
-SKIN = '#E7B48C'
-SKIN_BACK = '#C9936B'
+SKIN = '#EBB68E'
+SKIN_BACK = '#CC9169'
 HAIR = '#2B2118'
 SHORTS = '#0F1B2D'
 NAVY = '#0F1B2D'
@@ -82,46 +82,135 @@ def head(c, o, facing=1, front=False):
     return out
 
 
+def shade(hexc, f):
+    hexc = hexc.lstrip('#')
+    r, g, b = int(hexc[0:2], 16), int(hexc[2:4], 16), int(hexc[4:6], 16)
+    return '#%02X%02X%02X' % (int(r * f), int(g * f), int(b * f))
+
+
+def capsule(a, r1, b, r2, color, o, opacity=None):
+    """Segmento affusolato tra due punti (coordinate locali) con raggi diversi."""
+    (ax, ay), (bx, by) = P(a, o), P(b, o)
+    s = o[2]
+    r1, r2 = r1 * s, r2 * s
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy) or 1
+    nx, ny = -dy / L, dx / L
+    op = ' opacity="%.2f"' % opacity if opacity is not None else ''
+    pts = [(ax + nx * r1, ay + ny * r1), (bx + nx * r2, by + ny * r2), (bx - nx * r2, by - ny * r2), (ax - nx * r1, ay - ny * r1)]
+    out = '<polygon points="%s" fill="%s"%s/>' % (' '.join('%.1f,%.1f' % q for q in pts), color, op)
+    out += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"%s/>' % (ax, ay, r1, color, op)
+    out += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"%s/>' % (bx, by, r2, color, op)
+    return out
+
+
+def chain(pts, color, o):
+    return ''.join(capsule(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], color, o) for i in range(len(pts) - 1))
+
+
+def leg(lg, skin, shorts, o, dirx):
+    hip, knee, foot = lg
+    ankle = (foot[0], foot[1] - 9)
+    calf = lerp(knee, ankle, 0.3)
+    calf = (calf[0] - 1.5 * dirx, calf[1])
+    out = chain([(hip, 11.5), (knee, 7.5), (calf, 8.2), (ankle, 4.4)], skin, o)
+    # calzino
+    out += capsule((ankle[0], ankle[1] - 3), 4.6, (ankle[0], ankle[1] + 2), 4.6, '#F4F6F1', o)
+    # scarpa
+    if dirx == 0:
+        heel, toe = (foot[0] - 8, foot[1] - 5), (foot[0] + 8, foot[1] - 5)
+        dirx = 1
+    else:
+        heel = (foot[0] - 7 * dirx, foot[1] - 5)
+        toe = (foot[0] + 11 * dirx, foot[1] - 4.5)
+    out += capsule(heel, 5.8, toe, 5.2, '#F4F6F1', o)
+    out += capsule((heel[0], foot[1] - 1.6), 2.4, (toe[0] + 1.5 * dirx, foot[1] - 1.6), 2.2, NAVY, o)
+    out += capsule((foot[0] - 2 * dirx, foot[1] - 7.5), 1.6, (foot[0] + 5 * dirx, foot[1] - 5.5), 1.6, '#C8E64A', o)
+    # pantaloncini sulla coscia
+    out += capsule(hip, 13.5, lerp(hip, knee, 0.5), 11.5, shorts, o)
+    return out
+
+
+def arm(ar, skin, shirt, o):
+    sh, el, wr = ar
+    out = chain([(sh, 6.6), (el, 5.0), (wr, 3.9)], skin, o)
+    out += capsule(sh, 8.6, lerp(sh, el, 0.42), 7.4, shirt, o)
+    out += circle(wr, 5.2, skin, o)
+    return out
+
+
+def head_side(c, o):
+    s = o[2]
+    dirx = -1 if o[3] else 1
+    x, y = c
+    out = ''
+    out += circle((x, y + 10), 5.2, SKIN_BACK, o)  # collo
+    out += circle((x - 3 * dirx, y - 3), 14.8, HAIR, o)  # capelli
+    out += circle((x + 1.5 * dirx, y + 1.5), 13.2, SKIN, o)  # viso
+    out += circle((x + 13.3 * dirx, y + 1.5), 3.0, SKIN, o)  # naso
+    out += circle((x - 3.5 * dirx, y + 1.5), 3.2, SKIN_BACK, o)  # orecchio
+    out += circle((x + 7.5 * dirx, y - 1.5), 1.5, NAVY, o)  # occhio
+    out += capsule((x - 13 * dirx, y - 4), 2.4, (x + 11 * dirx, y - 9.5), 2.4, '#C8E64A', o)  # fascia
+    return out
+
+
+def head_front(c, o):
+    x, y = c
+    out = ''
+    out += capsule((x, y + 8), 5.5, (x, y + 16), 5.5, SKIN_BACK, o)
+    out += circle((x, y - 3), 15, HAIR, o)
+    out += circle((x - 14, y + 2), 3.2, SKIN_BACK, o) + circle((x + 14, y + 2), 3.2, SKIN_BACK, o)
+    out += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (P((x, y + 2), o) + (13 * o[2], 14.5 * o[2], SKIN))
+    out += capsule((x - 13.5, y - 6), 2.6, (x + 13.5, y - 6), 2.6, '#C8E64A', o)
+    out += circle((x - 5, y + 2), 1.5, NAVY, o) + circle((x + 5, y + 2), 1.5, NAVY, o)
+    out += capsule((x - 3, y + 9), 0.9, (x + 3, y + 9), 0.9, SKIN_BACK, o)
+    return out
+
+
 def player(pose, o, shirt='#1F5C9E', front=False, facing=1):
     s = o[2]
     out = []
     ox, oy = o[0], o[1]
-    out.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#0F1B2D" opacity=".14"/>' % (ox, oy + 2 * s, 46 * s, 7 * s))
+    dirx = 0 if front else 1
+    out.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#0F1B2D" opacity=".16"/>' % (ox, oy + 2 * s, 48 * s, 6.5 * s))
     back_leg, front_leg = pose['legs']
     back_arm, front_arm = pose['arms']
     neck, hip = pose['neck'], pose['hip']
-    # gamba dietro
-    out.append(line(back_leg, SKIN_BACK if not front else SKIN, 17, o))
-    out.append(shoe(back_leg[-1], o, facing=pose.get('back_foot_dir', 1)))
-    out.append(line(back_leg[:2], SHORTS, 25, o) if False else '')
-    # braccio dietro
+    shirt_d = shade(shirt, 0.78)
+    shorts_d = '#1B2B44'
+    if front:
+        out.append(leg(back_leg, SKIN, SHORTS, o, 0))
+        out.append(leg(front_leg, SKIN, SHORTS, o, 0))
+        out.append(capsule((back_leg[0][0], hip[1] - 4), 13, (front_leg[0][0], hip[1] - 4), 13, SHORTS, o))
+        # busto: spalle larghe, vita stretta
+        lsh, rsh = back_arm[0], front_arm[0]
+        out.append(chain([(neck, 17), (lerp(neck, hip, 0.45), 20), (lerp(neck, hip, 0.8), 17)], shirt, o))
+        out.append(capsule(lsh, 9, rsh, 9, shirt, o))
+        out.append(capsule((neck[0], neck[1] + 2), 4.5, (neck[0], neck[1] + 14), 2, shirt_d, o))
+        out.append(head_front(pose['head'], o))
+        out.append(arm(back_arm, SKIN, shirt, o))
+        out.append(arm(front_arm, SKIN, shirt, o))
+        out.append(racket(pose['racket'][0], pose['racket'][1], o))
+        out.append(circle(back_arm[-1], 5.4, SKIN, o) + circle(front_arm[-1], 5.4, SKIN, o))
+        return '<g>' + ''.join(out) + '</g>'
+    # profilo
+    out.append(leg(back_leg, SKIN_BACK, shorts_d, o, 1))
     if back_arm:
-        out.append(line(back_arm, SKIN_BACK if not front else SKIN, 12.5, o))
-        out.append(circle(back_arm[-1], 6, SKIN_BACK if not front else SKIN, o))
-    # pantaloncini
-    for leg in (back_leg, front_leg):
-        out.append(line([leg[0], lerp(leg[0], leg[1], 0.55)], SHORTS, 26 if not front else 24, o))
-    out.append(circle(hip, 15 if not front else 22, SHORTS, o))
-    # busto
-    out.append(line([neck, lerp(neck, hip, pose.get('torso_len', 0.88))], shirt, pose.get('torso_w', 36), o))
-    # gamba davanti
-    out.append(line([lerp(front_leg[0], front_leg[1], 0.5)] + front_leg[1:], SKIN, 17, o))
-    out.append(line([front_leg[0], lerp(front_leg[0], front_leg[1], 0.55)], SHORTS, 26 if not front else 24, o))
-    out.append(shoe(front_leg[-1], o, facing=pose.get('front_foot_dir', 1)))
-    arm = []
-    arm.append(line(front_arm, SKIN, 12.5, o))
-    arm.append(line([front_arm[0], lerp(front_arm[0], front_arm[1], 0.45)], shirt, 17, o))
-    arm.append(racket(pose['racket'][0], pose['racket'][1], o))
-    arm.append(circle(front_arm[-1], 6.5, SKIN, o))
+        out.append(arm(back_arm, SKIN_BACK, shirt_d, o))
+    waist = lerp(neck, hip, 0.9)
+    chest = lerp(neck, hip, 0.32)
+    chest = (chest[0] + 3, chest[1])
+    out.append(chain([(neck, 13), (chest, 16.5), (waist, 14)], shirt, o))
+    out.append(capsule((neck[0] - 7, neck[1] + 4), 4, (waist[0] - 8, waist[1]), 4.5, shirt_d, o))
+    out.append(capsule(hip, 15, lerp(hip, front_leg[1], 0.15), 14, SHORTS, o))
+    out.append(leg(front_leg, SKIN, SHORTS, o, 1))
+    armg = arm(front_arm, SKIN, shirt, o) + racket(pose['racket'][0], pose['racket'][1], o) + circle(front_arm[-1], 5.4, SKIN, o)
     if pose.get('arm_first'):
-        out.extend(arm)
-        out.append(head(pose['head'], o, front=front))
+        out.append(armg)
+        out.append(head_side(pose['head'], o))
     else:
-        out.append(head(pose['head'], o, front=front))
-        out.extend(arm)
-    if front and back_arm:
-        out.append(line([back_arm[0], lerp(back_arm[0], back_arm[1], 0.45)], shirt, 17, o))
-        out.append(circle(back_arm[-1], 6.5, SKIN, o))
+        out.append(head_side(pose['head'], o))
+        out.append(armg)
     return '<g>' + ''.join(out) + '</g>'
 
 
