@@ -391,3 +391,17 @@ a.chip:hover { background: var(--lime); }
 }
 .fig-wide svg { max-width: 980px; margin: 0 auto; }
 .fig-wide svg[aria-labelledby="t2t"] { max-width: 760px; }
+
+/* Figure larghe su schermi piccoli: scorrono di lato invece di rimpicciolirsi */
+.scroll-hint { display: none; }
+@media (max-width: 640px) {
+  .scrollx { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; margin: 0 -14px; padding: 0 14px 6px; }
+  .scrollx > svg, .scrollx .svg-slot > svg { min-width: 720px; }
+  .scroll-hint { display: block; font-size: 15px; color: var(--lime); }
+}
+@media (max-width: 420px) {
+  .top .wrap { gap: 8px; padding: 0 12px; }
+  .nav a { padding: 8px 8px; font-size: 14px; }
+}
+.fig, .card, .grid-2 > * { min-width: 0; }
+.scrollx { max-width: calc(100% + 28px); }

@@ -278,6 +278,10 @@
       .then(function (t) {
         if (t.indexOf('<svg') !== 0) return;
         slot.innerHTML = t;
+        var sx = slot.parentNode;
+        if (sx && sx.classList && sx.classList.contains('scrollx') && sx.getAttribute('data-start') === 'right') {
+          sx.scrollLeft = sx.scrollWidth;
+        }
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           Array.prototype.forEach.call(slot.querySelectorAll('animateMotion'), function (a) { a.parentNode.removeChild(a); });
         }
