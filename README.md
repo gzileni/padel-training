@@ -4,11 +4,16 @@ Sito statico per allenarsi a padel in due: impugnatura continentale, posizione d
 
 **Sito:** https://gzileni.github.io/padel-training/
 
+## Lingue
+
+Italiano e inglese, con il selettore IT/EN in alto. La scelta resta salvata nel browser; si può anche aprire il sito direttamente in inglese con `?lang=en`. Le traduzioni sono in `assets/i18n.js`; `tools/en.txt` ne è la sorgente.
+
 ## Struttura
 
 - `index.html`: impugnatura, posizione di attesa, i 10 colpi, traiettorie animate.
 - `sessione.html`: la sessione da 90 minuti, blocco per blocco, con fasi minuto per minuto e timer.
 - `assets/style.css`: stile (mobile first).
+- `assets/i18n.js`: traduzione inglese e selettore della lingua.
 - `assets/court.js`: schemi del campo animati, condivisi dalle due pagine.
 - `assets/app.js`: dati dei colpi, filtri, video YouTube caricati al tocco, controlli delle traiettorie, caricamento delle figure.
 - `assets/session.js`: dati dei blocchi e delle fasi, timer a fasi.
