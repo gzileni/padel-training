@@ -337,9 +337,10 @@ def replace_svg(html, label_id, new):
 
 if __name__ == '__main__':
     path = sys.argv[1]
+    base = path.rsplit('/', 1)[0] if '/' in path else '.'
     html = open(path, encoding='utf-8').read()
-    html = replace_svg(html, 'r1t', fig_ready())
-    html = replace_svg(html, 'h1t', fig_heights())
+    open(base + '/assets/fig/attesa.svg', 'w', encoding='utf-8').write(fig_ready())
+    open(base + '/assets/fig/altezze.svg', 'w', encoding='utf-8').write(fig_heights())
     html = replace_svg(html, 't1t', fig_traj())
     html = replace_svg(html, 't2t', fig_glass())
     open(path, 'w', encoding='utf-8').write(html)
