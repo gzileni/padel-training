@@ -4,7 +4,7 @@
   /* Ogni blocco: schema in campo, preparazione, fasi con durata, punti tecnici, errori, varianti. */
   var BLOCKS = [
     {
-      title: 'Riscaldamento', min: 10, zone: 'service',
+      title: 'Riscaldamento', videos: [{ id: 'rc2IMLnjxZY', t: 'Riscaldamento per corpo e riflessi' }, { id: 'AFoMI6jGqC4', t: 'Esercizi a otto con il compagno' }], min: 10, zone: 'service',
       you: [200, 570], friend: [200, 230],
       balls: [[215, 545, 240, 290], [185, 255, 160, 510]],
       anim: 'M205 548 L238 300 L205 252 L165 505 L205 548',
@@ -27,7 +27,7 @@
       goal: '20 scambi di fila senza errori.', shots: ['diritto', 'rovescio', 'volee']
     },
     {
-      title: 'Fondo incrociato', min: 15, zone: 'diag',
+      title: 'Fondo incrociato', videos: [{ id: 'QtZxXPBFZvA', t: 'Controllo e velocità in due' }, { id: 'L_Il5yGy8iM', t: 'Velocità e gioco di gambe in coppia' }], min: 15, zone: 'diag',
       you: [300, 730], friend: [100, 70],
       balls: [[290, 708, 120, 180], [110, 92, 280, 620]],
       anim: 'M292 708 L118 185 L106 92 L282 622 L292 708',
@@ -51,7 +51,7 @@
       goal: '15 scambi senza errori, per ciascun lato.', shots: ['diritto', 'rovescio']
     },
     {
-      title: 'Uscite di parete', min: 15, zone: 'diag',
+      title: 'Uscite di parete', videos: [{ id: 'XOPb3RbjZiQ', t: 'Volée, vetro di fondo e pallonetto in due' }], min: 15, zone: 'diag',
       you: [255, 712], friend: [110, 250],
       balls: [[118, 272, 300, 680], [302, 694, 330, 782], [330, 782, 300, 712], [245, 690, 120, 225]],
       bounces: [[300, 684]],
@@ -75,7 +75,7 @@
       goal: '7 uscite su 10 che tornano nel campo dell’amico.', shots: ['parete', 'pallonetto']
     },
     {
-      title: 'Rete contro fondo', min: 20, zone: 'diag',
+      title: 'Rete contro fondo', videos: [{ id: 'zKeg_oHR3aY', t: 'Allenare la bandeja' }], min: 20, zone: 'diag',
       you: [272, 490], friend: [100, 70],
       balls: [[112, 92, 325, 600], [290, 600, 125, 170]],
       moves: [[280, 512, 300, 575]],
@@ -239,9 +239,35 @@
         return '<a class="chip" href="index.html#colpo-' + k + '">' + esc(SHOT_NAMES[k]) + '</a>';
       }).join('') + '</div>';
     }
+    if (b.videos) {
+      h += '<h3 class="sub">Video di esercizi in due</h3><div class="vids">' + b.videos.map(function (v) {
+        return '<div><div class="yt" data-id="' + v.id + '" data-title="' + esc(v.t) + '"></div><p class="yt-cap">' + esc(v.t) + ' · YouTube</p></div>';
+      }).join('') + '</div>';
+    }
     h += '</div>';
     art.innerHTML = h;
     box.appendChild(art);
+  });
+
+  /* ---------- Video YouTube caricati al tocco ---------- */
+
+  Array.prototype.forEach.call(document.querySelectorAll('.yt'), function (box) {
+    var id = box.getAttribute('data-id');
+    var title = box.getAttribute('data-title') || 'Video';
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    var btn = el('button', { type: 'button', 'aria-label': 'Guarda il video: ' + title });
+    btn.appendChild(el('img', { src: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', alt: '', loading: 'lazy' }));
+    btn.appendChild(el('span', { 'class': 'play', 'aria-hidden': 'true' }));
+    btn.addEventListener('click', function () {
+      box.innerHTML = '';
+      box.appendChild(el('iframe', {
+        src: 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1',
+        title: title,
+        allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
+        allowfullscreen: ''
+      }));
+    });
+    box.appendChild(btn);
   });
 
   /* ---------- Timer a fasi ---------- */
