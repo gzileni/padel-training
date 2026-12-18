@@ -17,6 +17,19 @@
   document.documentElement.lang = lang;
 
   var DICT = {
+ "Video di esercizi in due": "Two-player drill videos",
+ "Riscaldamento per corpo e riflessi": "Warm-up for body and reflexes",
+ "Esercizi a otto con il compagno": "Figure-of-eight drills with a partner",
+ "Controllo e velocità in due": "Control and speed for two",
+ "Velocità e gioco di gambe in coppia": "Speed and footwork with a partner",
+ "Volée, vetro di fondo e pallonetto in due": "Volleys, back glass and lob for two",
+ "Allenare la bandeja": "Practising the bandeja",
+ "Riscaldamento per corpo e riflessi · YouTube": "Warm-up for body and reflexes · YouTube",
+ "Esercizi a otto con il compagno · YouTube": "Figure-of-eight drills with a partner · YouTube",
+ "Controllo e velocità in due · YouTube": "Control and speed for two · YouTube",
+ "Velocità e gioco di gambe in coppia · YouTube": "Speed and footwork with a partner · YouTube",
+ "Volée, vetro di fondo e pallonetto in due · YouTube": "Volleys, back glass and lob for two · YouTube",
+ "Allenare la bandeja · YouTube": "Practising the bandeja · YouTube",
  "Padel 1 contro 1 · Allenamento, impugnatura e colpi": "Padel 1 vs 1 · Training, grip and shots",
  "Padel 1vs1": "Padel 1v1",
  "Impugnatura": "Grip",
