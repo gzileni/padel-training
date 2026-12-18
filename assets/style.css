@@ -424,3 +424,7 @@ a.chip:hover { background: var(--lime); }
   .top .wrap { gap: 6px; }
 }
 @media (max-width: 380px) { .brand { display: none; } .nav { margin-left: 0; } }
+
+/* Video negli esercizi della sessione */
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.vids .yt-cap { margin-top: 6px; }
