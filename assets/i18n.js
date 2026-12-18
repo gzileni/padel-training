@@ -17,6 +17,11 @@
   document.documentElement.lang = lang;
 
   var DICT = {
+ "Video: La chiquita: tre esercizi per migliorarla · YouTube (in italiano)": "Video: the chiquita, three drills to improve it · YouTube (in Italian)",
+ "Video: Lo smash piatto · The Padel School (in inglese)": "Video: the flat smash · The Padel School",
+ "La chiquita: tre esercizi per migliorarla": "The chiquita: three drills to improve it",
+ "Lo smash piatto": "The flat smash",
+ "I video sono quasi tutti di The Padel School, in inglese; quello sulla chiquita è in italiano. Partono solo quando li tocchi.": "Almost all videos are by The Padel School, in English; the chiquita one is in Italian. They only start when you tap them.",
  "Video di esercizi in due": "Two-player drill videos",
  "Riscaldamento per corpo e riflessi": "Warm-up for body and reflexes",
  "Esercizi a otto con il compagno": "Figure-of-eight drills with a partner",
