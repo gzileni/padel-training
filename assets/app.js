@@ -75,7 +75,7 @@
       ],
       error: 'Colpirla veloce o troppo alta: diventa una volée comoda per chi è a rete.',
       train: 'blocchi 4 e 5',
-      video: null,
+      video: { id: 'ej_XlBTr9xM', cap: 'La chiquita: tre esercizi per migliorarla', src: 'YouTube (in italiano)' },
       note: 'Guarda la traiettoria animata della chiquita nella sezione Traiettorie.'
     },
     {
@@ -133,7 +133,7 @@
       ],
       error: 'Smashare da fondo campo o su pallonetti profondi: la palla torna dal vetro e l’amico la gioca comoda. Lì usa la bandeja.',
       train: 'blocchi 4 e 6',
-      video: null,
+      video: { id: 'QSo5wqtCGcg', cap: 'Lo smash piatto' },
       note: 'Lo smash che fa uscire la palla dal campo (“por 3” e “por 4”) è un livello successivo.'
     },
     {
@@ -214,7 +214,7 @@
     h += '<div class="warn"><b>Errore tipico</b>' + esc(sh.error) + '</div>';
     if (sh.video) {
       h += '<div class="yt" data-id="' + sh.video.id + '" data-title="' + esc(sh.video.cap) + '"></div>';
-      h += '<p class="yt-cap">Video: ' + esc(sh.video.cap) + ' · The Padel School (in inglese)</p>';
+      h += '<p class="yt-cap">Video: ' + esc(sh.video.cap) + ' · ' + esc(sh.video.src || 'The Padel School (in inglese)') + '</p>';
     }
     h += '<p class="train"><b>Allenalo:</b> ' + esc(sh.train) + '.</p>';
     c.innerHTML = h;
